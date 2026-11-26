@@ -397,6 +397,15 @@ hdImpg <- c("Query_id", "Query_start", "Query_end",
 dirAlnPaf <- file.path(dirBase, "aln")
 pathAlnPaf <- list.files(path = dirAlnPaf, pattern = "paf$",
                          recursive = T, full.names = T)
+
+## clmnt ----------------------------------------------------------------------
+
+### script name
+myName <- current_filename()
+cat("[", myName, "] ",
+    "Making the pangenome. ",
+    "\n", sep = "")
+
 if (length(pathAlnPaf) > 1) {
   cat("[", myName, "] ",
       "User error.\n",
@@ -410,14 +419,6 @@ if (length(pathAlnPaf) > 1) {
   ### stop prints "Error: " by default
   stop("no paf file found.")
 }
-
-## clmnt ----------------------------------------------------------------------
-
-### script name
-myName <- current_filename()
-cat("[", myName, "] ",
-    "Making the pangenome. ",
-    "\n", sep = "")
 
 ### read strain-haplotypes ids from file (the order is maintained in the output)
 pathIds <- file.path(dirBase, "ids", "ids-ps.txt")

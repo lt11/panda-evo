@@ -57,6 +57,15 @@ hdImpg <- c("Query_id", "Query_start", "Query_end",
 dirAlnPaf <- file.path(dirBase, "aln")
 pathAlnPaf <- list.files(path = dirAlnPaf, pattern = "paf$",
                          recursive = T, full.names = T)
+
+## clmnt ----------------------------------------------------------------------
+
+### script name
+myName <- current_filename()
+cat("[", myName, "] ",
+    "Making the pangenome. ",
+    "\n", sep = "")
+
 if (length(pathAlnPaf) > 1) {
   cat("[", myName, "] ",
       "User error.\n",
@@ -70,14 +79,6 @@ if (length(pathAlnPaf) > 1) {
   ### stop prints "Error: " by default
   stop("no paf file found.")
 }
-
-## clmnt ----------------------------------------------------------------------
-
-### script name
-myName <- current_filename()
-cat("[", myName, "] ",
-    "Making the pangenome. ",
-    "\n", sep = "")
 
 ### read strain-haplotypes ids from file (the order is maintained in the output)
 pathIds <- file.path(dirBase, "ids", "ids-ps.txt")
@@ -194,7 +195,22 @@ cat("[", myName, "] ",
 nBlocks <- 1
 vtUnq <- unique(dtImpgAllSzFlt[, Target_clsfeat])
 ### dev
-# indTarClsFeat <- "CDS:YAL003W#+"
+# indTarClsFeat <- "Y_prime_element:TEL06L#-"
+# indTarClsFeat <- "gene:YAR014C#-"
+# indTarClsFeat <- "gene:YBL037W#+"
+# indTarClsFeat <- "X_element:TEL01L#-"
+# indTarClsFeat <- "gene:YBR140C#-"
+# indTarClsFeat <- "ARS:ARS102#+"
+# indTarClsFeat <- "gene:YCR012W#+"
+### quello con molti haplo-id doppioni, indSb <- "TY1/TY2_soloLTR"
+# indTarClsFeat <- "TY1:MN#-" 
+# indTarClsFeat <- "gene:YGR296W#+"
+# which(vtUnq == "gene:YGR296W#+")
+# indTarClsFeat <- "gene:S288C_G0022800#+"
+# which(vtUnq == "gene:S288C_G0022800#+")
+# which(vtUnq == "ARS+ARS102#+")
+# which(vtUnq == "X_element+TEL01L#+")
+# indTarClsFeat <- unique(dtImpgAllSzFlt[, Target_clsfeat])[3]
 # indTarClsFeat <- vtUnq[1]
 
 ### YAL005C overlaps with YAL004W, we do not want these two genes
